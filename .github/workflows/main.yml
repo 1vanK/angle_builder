@@ -17,10 +17,13 @@ jobs:
     steps:
     - uses: actions/checkout@v4
 
-    - name: Install Windows SDK 10.0.28000.0
+    - name: Install Windows SDK 10.0.28000
       if: runner.os == 'Windows'
+      shell: pwsh
       run: |
-        winget install --id Microsoft.WindowsSDK.10.0.28000 --silent --accept-package-agreements --accept-source-agreements
+        # Спасаемся от спама в логе
+        winget install --exact --id Microsoft.WindowsSDK.10.0.28000 --source winget --silent --disable-interactivity --accept-package-agreements --accept-source-agreements > $null
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
     - name: Install Linux packages
       if: runner.os == 'Linux'
