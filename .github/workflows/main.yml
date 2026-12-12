@@ -3,7 +3,7 @@ name: Main
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 0 * * 7' # Каждое воскресенье
+    - cron: '0 0 * * 0' # Каждое воскресенье
 
 permissions:
   contents: write # Разрешаем выпуск релизов
