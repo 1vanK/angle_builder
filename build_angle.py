@@ -67,7 +67,7 @@ def filter_deps_file(deps_file: Path) -> None:
         "'third_party/dawn':",
         "'third_party/llvm/src':",
         "'third_party/VK-GL-CTS/src':",
-        #"'third_party/SwiftShader':",
+        "'third_party/SwiftShader':",
     )
 
     result_lines: list[str] = [] # Исправленный файл
@@ -173,8 +173,7 @@ def main() -> None:
         "angle_enable_gl=false",
         "angle_enable_vulkan=true",
         "angle_enable_wgpu=false",
-        "angle_enable_d3d9=false",
-        "angle_enable_swiftshader=true",
+        "angle_enable_swiftshader=false",
         "angle_enable_null=false",
     ]
 
@@ -194,7 +193,7 @@ def main() -> None:
 
     # Генерируем сборочные файлы для Ninja в папке build
     gn_exe: Path = depot_tools_dir / ("gn.bat" if is_windows else "gn")
-    run([str(gn_exe), "gen", "build", f"--args={gn_args}"], cwd=angle_dir, env=env)
+    run([str(gn_exe), "gen", "../build", f"--args={gn_args}"], cwd=angle_dir, env=env)
 
     # Компилируем
     ninja_exe: Path = depot_tools_dir / ("autoninja.bat" if is_windows else "autoninja")
@@ -215,7 +214,7 @@ def main() -> None:
 
     (dist_dir / "commit.txt").write_text(angle_commit_hash + "\n", encoding="utf-8")
 
-    build_dir: Path = angle_dir / "build"
+    build_dir: Path = angle_dir / ".." / "build"
     if is_windows:
         for dll_name in ("d3dcompiler_47.dll", "libEGL.dll", "libGLESv1_CM.dll", "libGLESv2.dll"):
             src: Path = build_dir / dll_name
