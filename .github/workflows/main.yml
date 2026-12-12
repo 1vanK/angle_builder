@@ -12,10 +12,15 @@ jobs:
   build:
     strategy:
       matrix:
-        os: [windows-2022, ubuntu-latest]
+        os: [windows-latest, ubuntu-latest]
     runs-on: ${{ matrix.os }}
     steps:
     - uses: actions/checkout@v4
+
+    - name: Install Windows SDK 10.0.28000.0
+      if: runner.os == 'Windows'
+      run: |
+        winget install --id Microsoft.WindowsSDK.10.0.28000 --silent --accept-package-agreements --accept-source-agreements
 
     - name: Install Linux packages
       if: runner.os == 'Linux'
