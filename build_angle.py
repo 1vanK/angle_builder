@@ -197,7 +197,7 @@ def main() -> None:
 
     # Компилируем
     ninja_exe: Path = depot_tools_dir / ("autoninja.bat" if is_windows else "autoninja")
-    run([str(ninja_exe), "--offline", "-C", "build", "libEGL", "libGLESv2", "libGLESv1_CM"], cwd=angle_dir, env=env)
+    run([str(ninja_exe), "--offline", "-C", "../build", "libEGL", "libGLESv2", "libGLESv1_CM"], cwd=angle_dir, env=env)
 
     # Собираем результат в кучу
     dist_dir: Path = work_dir / f"angle-{platform_name}-{arch}"
