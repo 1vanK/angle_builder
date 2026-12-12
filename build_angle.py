@@ -177,8 +177,7 @@ def main() -> None:
     ]
 
     if is_windows:
-        gn_args_list.extend(["angle_enable_d3d11=true",
-                             "is_clang=false"])
+        gn_args_list.append("angle_enable_d3d11=true")
 
     if is_macos:
         gn_args_list.append("angle_enable_metal=true")
