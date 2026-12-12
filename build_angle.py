@@ -67,7 +67,7 @@ def filter_deps_file(deps_file: Path) -> None:
         "'third_party/dawn':",
         "'third_party/llvm/src':",
         "'third_party/VK-GL-CTS/src':",
-        "'third_party/SwiftShader':",
+        #"'third_party/SwiftShader':",
     )
 
     result_lines: list[str] = [] # Исправленный файл
@@ -174,6 +174,7 @@ def main() -> None:
         "angle_enable_vulkan=true",
         "angle_enable_wgpu=false",
         "angle_enable_d3d9=false",
+        "angle_enable_swiftshader=true",
         "angle_enable_null=false",
     ]
 
