@@ -1,0 +1,54 @@
+name: Main
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * 7' # Каждое воскресенье
+
+permissions:
+  contents: write # Разрешаем выпуск релизов
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Install Linux packages
+      if: runner.os == 'Linux'
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y libx11-dev libxext-dev libxi-dev libxrandr-dev libxinerama-dev libxcursor-dev \
+                                libgl1-mesa-dev libwayland-dev libxkbcommon-dev pkg-config ninja-build
+
+    - name: Build ANGLE
+      run: python3 build_angle.py # Создаёт zip-архив
+
+    # Отправляем zip-архивы со всех сборочных машин в облачное хранилище
+    - name: Upload artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: angle-${{ matrix.os }}
+        path: angle-*.zip
+        retention-days: 1 # Будут храниться один день
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+    - name: Download artifacts
+      uses: actions/download-artifact@v4
+      with:
+        merge-multiple: true # Все артефакты будут скачаны в $GITHUB_WORKSPACE, а не в отдельные папки
+
+    - name: Create Release
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        TAG=$(date -u +%Y-%m-%d)
+        ANGLE_COMMIT=$(unzip -p angle-windows-x64.zip commit.txt | tr -d '[:space:]')
+        NOTES="Built from ANGLE commit: https://chromium.googlesource.com/angle/angle/+/$ANGLE_COMMIT"
+        gh release create "$TAG" angle-*.zip -t "ANGLE $TAG" --notes "$NOTES" || gh release upload "$TAG" angle-*.zip --clobber
