@@ -164,18 +164,21 @@ def main() -> None:
     # Параметры для генератора сборочных файлов Ninja
     # https://chromium.googlesource.com/angle/angle/+/main/gni/angle.gni
     gn_args_list: list[str] = [
-        f'target_cpu="{arch}"'
-        "angle_build_all=false"
-        "is_debug=false"
-        "use_siso=false"
-        "angle_has_frame_capture=false"
-        "angle_enable_d3d11=true"
-        "angle_enable_gl=false"
-        "angle_enable_vulkan=true"
-        "angle_enable_wgpu=false"
-        "angle_enable_d3d9=false"
-        "angle_enable_null=false"
+        f'target_cpu="{arch}"',
+        "angle_build_all=false",
+        "is_debug=false",
+        "use_siso=false",
+        "angle_has_frame_capture=false",
+        "angle_enable_d3d11=true",
+        "angle_enable_gl=false",
+        "angle_enable_vulkan=true",
+        "angle_enable_wgpu=false",
+        "angle_enable_d3d9=false",
+        "angle_enable_null=false",
     ]
+
+    if is_windows:
+        gn_args_list.append("is_clang=false")
 
     if is_macos:
         gn_args_list.append("angle_enable_metal=true")
