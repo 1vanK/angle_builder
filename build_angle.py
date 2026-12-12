@@ -158,8 +158,8 @@ def main() -> None:
     filter_deps_file(angle_dir / "DEPS")
 
     # Качаем зависимости
-    gclient_exe: str = "gclient.bat" if is_windows else "gclient" # Это скрипт на питоне
-    run([gclient_exe, "sync", "-f", "-D", "-R", "--no-history"], cwd=angle_dir, env=env)
+    gclient_exe: Path = depot_tools_dir / ("gclient.bat" if is_windows else "gclient") # Это скрипт на питоне
+    run([str(gclient_exe), "sync", "-f", "-D", "-R", "--no-history"], cwd=angle_dir, env=env)
 
     # Параметры для генератора сборочных файлов Ninja
     # https://chromium.googlesource.com/angle/angle/+/main/gni/angle.gni
@@ -189,12 +189,12 @@ def main() -> None:
         build_gn.write_text(gn_text, encoding="utf-8")
 
     # Генерируем сборочные файлы для Ninja в папке build
-    gn_bin: str = "gn.bat" if is_windows else "gn"
-    run([gn_bin, "gen", "build", f"--args={gn_args}"], cwd=angle_dir, env=env)
+    gn_exe: Path = depot_tools_dir / ("gn.bat" if is_windows else "gn")
+    run([str(gn_exe), "gen", "build", f"--args={gn_args}"], cwd=angle_dir, env=env)
 
     # Компилируем
-    ninja_bin: str = "autoninja.bat" if is_windows else "autoninja"
-    run([ninja_bin, "--offline", "-C", "build", "libEGL", "libGLESv2", "libGLESv1_CM"], cwd=angle_dir, env=env)
+    ninja_exe: Path = depot_tools_dir / ("autoninja.bat" if is_windows else "autoninja")
+    run([str(ninja_exe), "--offline", "-C", "build", "libEGL", "libGLESv2", "libGLESv1_CM"], cwd=angle_dir, env=env)
 
     # Собираем результат в кучу
     dist_dir: Path = work_dir / f"angle-{platform_name}-{arch}"
