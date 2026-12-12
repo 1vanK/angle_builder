@@ -55,8 +55,10 @@ jobs:
     - name: Create Release
       env:
         GH_TOKEN: ${{ github.token }}
+        REPO: ${{ github.repository }}
       run: |
         TAG=$(date -u +%Y-%m-%d)
         ANGLE_COMMIT=$(unzip -p angle-windows-x64.zip commit.txt | tr -d '[:space:]')
         NOTES="Built from ANGLE commit: https://chromium.googlesource.com/angle/angle/+/$ANGLE_COMMIT"
         gh release create "$TAG" angle-*.zip -t "ANGLE $TAG" --notes "$NOTES" || gh release upload "$TAG" angle-*.zip --clobber
+        
