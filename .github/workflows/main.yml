@@ -54,8 +54,8 @@ jobs:
 
     - name: Create Release
       env:
+        GH_REPO: ${{ github.repository }}
         GH_TOKEN: ${{ github.token }}
-        REPO: ${{ github.repository }}
       run: |
         TAG=$(date -u +%Y-%m-%d)
         ANGLE_COMMIT=$(unzip -p angle-windows-x64.zip commit.txt | tr -d '[:space:]')
