@@ -17,7 +17,7 @@ jobs:
     runs-on: ${{ matrix.os }}
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
 
     - name: Install Windows SDK 10.0.28000
       if: runner.os == 'Windows'
@@ -39,7 +39,7 @@ jobs:
 
     # Отправляем zip-архивы со всех сборочных машин в облачное хранилище
     - name: Upload artifact
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: angle-${{ matrix.os }}
         path: angle-*.zip
@@ -52,7 +52,7 @@ jobs:
 
     steps:
     - name: Download artifacts
-      uses: actions/download-artifact@v4
+      uses: actions/download-artifact@v7
       with:
         merge-multiple: true # Все артефакты будут скачаны в $GITHUB_WORKSPACE, а не в отдельные папки
 
