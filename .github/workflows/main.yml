@@ -13,7 +13,9 @@ jobs:
     strategy:
       matrix:
         os: [windows-latest, ubuntu-latest]
+
     runs-on: ${{ matrix.os }}
+
     steps:
     - uses: actions/checkout@v4
 
@@ -45,7 +47,9 @@ jobs:
 
   release:
     needs: build
+
     runs-on: ubuntu-latest
+
     steps:
     - name: Download artifacts
       uses: actions/download-artifact@v4
@@ -61,4 +65,3 @@ jobs:
         ANGLE_COMMIT=$(unzip -p angle-windows-x64.zip commit.txt | tr -d '[:space:]')
         NOTES="Built from ANGLE commit: https://chromium.googlesource.com/angle/angle/+/$ANGLE_COMMIT"
         gh release create "$TAG" angle-*.zip -t "ANGLE $TAG" --notes "$NOTES" || gh release upload "$TAG" angle-*.zip --clobber
-        
