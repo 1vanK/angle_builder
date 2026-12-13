@@ -169,8 +169,10 @@ def main() -> None:
         "is_debug=false",
         "use_siso=false",
         "angle_has_frame_capture=false",
+        "angle_use_custom_libvulkan=false",
         "angle_enable_gl=false",
         "angle_enable_vulkan=true",
+        "angle_enable_d3d11=true"
         "angle_enable_wgpu=false",
         "angle_enable_swiftshader=false",
         "angle_enable_null=false",
